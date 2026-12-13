@@ -199,6 +199,20 @@ body {
   letter-spacing: .2em;
 }
 
+.poem {
+  margin-top: 8px;
+  border-left: 2px solid rgba(200,162,74,.45);
+  padding: 8px 0 8px 34px;
+}
+
+.poem p {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 2.6vw, 20px);
+  letter-spacing: .16em;
+  color: #ded8ce;
+  line-height: 2;
+}
+
 .memorial {
   margin-top: 52px;
   border: 1px solid var(--line);
