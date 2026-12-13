@@ -26,7 +26,7 @@ public/                 静态资源（Pages 构建输出目录）
   index.html            首页
   styles.css / app.js   首页样式与交互
   admin.html / admin.css / admin.js  管理后台
-  video.mp4             首页开场视频
+  video-v2.mp4          首页开场视频（有声）
   bg.jpg                背景图
   _routes.json          路由表
   _headers              响应头
