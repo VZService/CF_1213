@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 · 1213</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+
+<div id="loginView" class="login-wrap">
+  <form class="login-card" id="loginForm">
+    <h1>管理后台</h1>
+    <p class="login-tip">请输入管理密码</p>
+    <input type="password" id="pwdInput" placeholder="密码" autocomplete="current-password" required>
+    <div class="login-status" id="loginStatus"></div>
+    <button type="submit">进入</button>
+    <a href="/" class="back-link">返回首页</a>
+  </form>
+</div>
+
+<div id="adminView" class="admin-wrap" hidden>
+  <header class="admin-head">
+    <h1>寄语管理</h1>
+    <div class="head-actions">
+      <a href="/" class="head-link">查看站点</a>
+      <button type="button" class="logout-btn" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-row">
+      <div>
+        <h2>留言开关</h2>
+        <p class="panel-desc">关闭后，访客将无法提交新的寄语。</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="allowSwitch">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-status" id="settingStatus"></div>
+  </section>
+
+  <section class="panel">
+    <div class="record-head">
+      <h2>提交记录 <span class="record-total" id="recordTotal">0</span></h2>
+      <button type="button" class="refresh-btn" id="refreshBtn">刷新</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th class="col-id">#</th><th class="col-ip">IP</th><th class="col-content">寄语内容</th><th class="col-time">时间</th></tr>
+        </thead>
+        <tbody id="recordBody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyTip" hidden>暂无提交记录</div>
+    <div class="load-more-wrap">
+      <button type="button" class="load-more" id="loadMoreBtn" hidden>加载更多</button>
+    </div>
+  </section>
+</div>
+
+<script src="/admin.js"></script>
+</body>
+</html>

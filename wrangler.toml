@@ -1,0 +1,8 @@
+name = "1213"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-13"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-1213-db"
+database_id = "e540c46b-54e8-4efc-8bc1-bd6e5c544591"
