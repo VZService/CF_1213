@@ -3,24 +3,39 @@
   const heroVideo = document.getElementById('heroVideo');
   const heroContent = document.getElementById('heroContent');
   const scrollHint = document.getElementById('scrollHint');
-  const soundToggle = document.getElementById('soundToggle');
+  const enterOverlay = document.getElementById('enterOverlay');
 
   function settleHero() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(function () {});
+    }
     hero.classList.add('settled');
     heroContent.hidden = false;
     scrollHint.hidden = false;
-    soundToggle.hidden = true;
+    enterOverlay.hidden = true;
+  }
+
+  function requestFullscreen() {
+    const el = heroVideo;
+    try {
+      if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } catch (e) {}
   }
 
   if (heroVideo) {
     heroVideo.addEventListener('ended', settleHero);
     heroVideo.addEventListener('error', settleHero);
     heroVideo.play().catch(function () {});
-    soundToggle.addEventListener('click', function () {
+    enterOverlay.addEventListener('click', function () {
       heroVideo.muted = false;
       heroVideo.currentTime = 0;
       heroVideo.play().catch(function () {});
-      soundToggle.hidden = true;
+      enterOverlay.hidden = true;
+      requestFullscreen();
+    });
+    document.addEventListener('fullscreenchange', function () {
+      if (!document.fullscreenElement && heroVideo.ended) settleHero();
     });
   }
 
