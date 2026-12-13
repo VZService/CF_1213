@@ -10,7 +10,6 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
-html, body.scroll-locked { overflow: hidden; height: 100%; }
 
 body {
   margin: 0;
@@ -146,11 +145,14 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 .8em;
+  gap: .35em 1.1em;
   font-size: clamp(13px, 2.2vw, 19px);
-  letter-spacing: .2em;
+  letter-spacing: .15em;
+  line-height: 1.9;
   color: #d8d2c8;
 }
+
+.hero-sub span { display: inline-block; white-space: nowrap; }
 
 .scroll-hint {
   position: absolute;

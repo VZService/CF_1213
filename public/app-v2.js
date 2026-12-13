@@ -5,33 +5,46 @@
   const scrollHint = document.getElementById('scrollHint');
   const enterOverlay = document.getElementById('enterOverlay');
 
+  let scrollLocked = false;
+  let heroSettled = false;
+
   function blockTouch(e) {
-    if (heroVideo && !heroVideo.ended) e.preventDefault();
+    if (scrollLocked) e.preventDefault();
   }
 
   function lockScroll() {
+    scrollLocked = true;
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
-    document.body.classList.add('scroll-locked');
     window.addEventListener('touchmove', blockTouch, { passive: false });
+    window.addEventListener('wheel', blockWheel, { passive: false });
+  }
+
+  function blockWheel(e) {
+    if (scrollLocked) e.preventDefault();
   }
 
   function unlockScroll() {
+    scrollLocked = false;
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
-    document.body.classList.remove('scroll-locked');
     window.removeEventListener('touchmove', blockTouch, { passive: false });
+    window.removeEventListener('wheel', blockWheel, { passive: false });
   }
 
   function settleHero() {
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(function () {});
-    }
+    if (heroSettled) return;
+    heroSettled = true;
+    try {
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+    } catch (e) {}
     hero.classList.add('settled');
     heroContent.hidden = false;
     scrollHint.hidden = false;
     enterOverlay.hidden = true;
     unlockScroll();
+    window.scrollTo(0, 0);
   }
 
   function requestFullscreen() {
@@ -47,12 +60,17 @@
     lockScroll();
     heroVideo.addEventListener('ended', settleHero);
     heroVideo.addEventListener('error', settleHero);
+    heroVideo.addEventListener('timeupdate', function () {
+      if (heroVideo.duration && heroVideo.currentTime >= heroVideo.duration - 0.25) settleHero();
+    });
+    heroVideo.addEventListener('webkitendfullscreen', settleHero);
     enterOverlay.addEventListener('click', function () {
       heroVideo.muted = false;
       heroVideo.currentTime = 0;
-      heroVideo.play().catch(function () {});
       enterOverlay.hidden = true;
       requestFullscreen();
+      const p = heroVideo.play();
+      if (p && p.catch) p.catch(function () { settleHero(); });
     });
     document.addEventListener('fullscreenchange', function () {
       if (!document.fullscreenElement && heroVideo.ended) settleHero();
