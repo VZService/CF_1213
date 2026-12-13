@@ -5,6 +5,24 @@
   const scrollHint = document.getElementById('scrollHint');
   const enterOverlay = document.getElementById('enterOverlay');
 
+  function blockTouch(e) {
+    if (heroVideo && !heroVideo.ended) e.preventDefault();
+  }
+
+  function lockScroll() {
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('scroll-locked');
+    window.addEventListener('touchmove', blockTouch, { passive: false });
+  }
+
+  function unlockScroll() {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    document.body.classList.remove('scroll-locked');
+    window.removeEventListener('touchmove', blockTouch, { passive: false });
+  }
+
   function settleHero() {
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(function () {});
@@ -13,6 +31,7 @@
     heroContent.hidden = false;
     scrollHint.hidden = false;
     enterOverlay.hidden = true;
+    unlockScroll();
   }
 
   function requestFullscreen() {
@@ -24,9 +43,9 @@
   }
 
   if (heroVideo) {
+    lockScroll();
     heroVideo.addEventListener('ended', settleHero);
     heroVideo.addEventListener('error', settleHero);
-    heroVideo.play().catch(function () {});
     enterOverlay.addEventListener('click', function () {
       heroVideo.muted = false;
       heroVideo.currentTime = 0;
