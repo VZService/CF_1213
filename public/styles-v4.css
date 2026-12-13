@@ -36,7 +36,8 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #000;
 }
 
 .hero-bg {
@@ -491,7 +492,6 @@ body {
   .memorial { padding: 44px 20px 36px; }
   .fact-num { font-size: 32px; }
   .hero-title { letter-spacing: .1em; text-indent: .1em; }
-  .hero-video { object-fit: contain; background: #000; }
   .enter-title { font-size: 20px; letter-spacing: .25em; text-indent: .25em; padding: 12px 22px; }
   .enter-sub { font-size: 12px; }
 }

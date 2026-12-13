@@ -7,7 +7,7 @@
 /favicon-v2.svg
   Cache-Control: public, max-age=31536000, immutable
 
-/styles-v3.css
+/styles-v4.css
   Cache-Control: public, max-age=31536000, immutable
 
 /app-v3.js
