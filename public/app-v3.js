@@ -37,7 +37,8 @@
   function requestFullscreen() {
     const el = heroVideo;
     try {
-      if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+      if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
+      else if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
       else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
     } catch (e) {}
   }

@@ -24,6 +24,7 @@ body {
 .hero {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -490,4 +491,7 @@ body {
   .memorial { padding: 44px 20px 36px; }
   .fact-num { font-size: 32px; }
   .hero-title { letter-spacing: .1em; text-indent: .1em; }
+  .hero-video { object-fit: contain; background: #000; }
+  .enter-title { font-size: 20px; letter-spacing: .25em; text-indent: .25em; padding: 12px 22px; }
+  .enter-sub { font-size: 12px; }
 }
