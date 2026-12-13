@@ -4,11 +4,11 @@
 /bg.jpg
   Cache-Control: public, max-age=31536000, immutable
 
-/styles.css
-  Cache-Control: public, max-age=3600
+/styles-v2.css
+  Cache-Control: public, max-age=31536000, immutable
 
-/app.js
-  Cache-Control: public, max-age=3600
+/app-v2.js
+  Cache-Control: public, max-age=31536000, immutable
 
 /admin.css
   Cache-Control: public, max-age=3600
