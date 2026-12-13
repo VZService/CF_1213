@@ -97,16 +97,16 @@ body {
 
 .hero-content[hidden], .scroll-hint[hidden] { display: none; }
 .hero.settled .hero-content { animation: reveal 1.4s ease both; }
-.hero.settled .scroll-hint { animation: revealHint 1.4s ease both; }
+.hero.settled .scroll-hint { animation: fadeIn 1.4s ease both; }
 
 @keyframes reveal {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes revealHint {
-  from { opacity: 0; transform: translate(-50%, 12px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .hero-content {
@@ -147,13 +147,21 @@ body {
   position: absolute;
   z-index: 3;
   bottom: 34px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
   color: var(--muted);
   font-size: 12px;
-  letter-spacing: .3em;
   text-decoration: none;
   text-align: center;
+  transform: none;
+}
+
+.scroll-text {
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  line-height: 1.6;
 }
 
 .scroll-arrow {
