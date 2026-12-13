@@ -42,6 +42,43 @@ body {
   inset: 0;
   background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.15) 45%, rgba(10,10,11,.95) 100%);
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero.settled .hero-overlay { opacity: 1; }
+
+.sound-toggle {
+  position: absolute;
+  z-index: 4;
+  right: 24px;
+  bottom: 28px;
+  padding: 8px 16px;
+  background: rgba(0,0,0,.45);
+  border: 1px solid rgba(232,228,220,.45);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: .2em;
+  cursor: pointer;
+  transition: opacity .3s, background .2s;
+}
+
+.sound-toggle:hover { background: rgba(0,0,0,.7); }
+.sound-toggle[hidden] { display: none; }
+
+.hero-content[hidden], .scroll-hint[hidden] { display: none; }
+.hero.settled .hero-content { animation: reveal 1.4s ease both; }
+.hero.settled .scroll-hint { animation: revealHint 1.4s ease both; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealHint {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
 
 .hero-content {

@@ -10,14 +10,15 @@
 <body>
 
 <section class="hero" id="hero">
-  <video class="hero-video" src="/video.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <video class="hero-video" id="heroVideo" src="/video.mp4" autoplay muted playsinline preload="auto"></video>
   <div class="hero-overlay"></div>
-  <div class="hero-content">
+  <button type="button" class="sound-toggle" id="soundToggle" aria-label="开启声音">开启声音</button>
+  <div class="hero-content" id="heroContent" hidden>
     <p class="hero-kicker">1937.12.13 至 1938.01</p>
     <h1 class="hero-title">南京大屠杀<br>遇难同胞纪念馆</h1>
     <p class="hero-sub">铭记历史　勿忘国耻　珍爱和平</p>
   </div>
-  <a class="scroll-hint" href="#intro" aria-label="向下浏览">
+  <a class="scroll-hint" id="scrollHint" href="#intro" aria-label="向下浏览" hidden>
     <span>向下浏览</span>
     <span class="scroll-arrow"></span>
   </a>

@@ -1,4 +1,29 @@
 (function () {
+  const hero = document.getElementById('hero');
+  const heroVideo = document.getElementById('heroVideo');
+  const heroContent = document.getElementById('heroContent');
+  const scrollHint = document.getElementById('scrollHint');
+  const soundToggle = document.getElementById('soundToggle');
+
+  function settleHero() {
+    hero.classList.add('settled');
+    heroContent.hidden = false;
+    scrollHint.hidden = false;
+    soundToggle.hidden = true;
+  }
+
+  if (heroVideo) {
+    heroVideo.addEventListener('ended', settleHero);
+    heroVideo.addEventListener('error', settleHero);
+    heroVideo.play().catch(function () {});
+    soundToggle.addEventListener('click', function () {
+      heroVideo.muted = false;
+      heroVideo.currentTime = 0;
+      heroVideo.play().catch(function () {});
+      soundToggle.hidden = true;
+    });
+  }
+
   const form = document.getElementById('messageForm');
   const input = document.getElementById('messageInput');
   const counter = document.getElementById('charCount');
